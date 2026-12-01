@@ -22,7 +22,7 @@ require (
 	github.com/scaleway/scaleway-sdk-go v1.40.1
 	github.com/stretchr/testify v1.12.1
 	github.com/urfave/cli/v3 v3.14.0
-	github.com/vultr/govultr/v3 v3.34.0
+	github.com/vultr/govultr/v3 v3.35.0
 	go.woodpecker-ci.org/woodpecker/v3 v3.20.1
 	golang.org/x/crypto v0.59.0
 	golang.org/x/net v0.63.0
