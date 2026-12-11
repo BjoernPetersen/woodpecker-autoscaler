@@ -24,8 +24,8 @@ require (
 	github.com/urfave/cli/v3 v3.14.0
 	github.com/vultr/govultr/v3 v3.34.0
 	go.woodpecker-ci.org/woodpecker/v3 v3.20.1
-	golang.org/x/crypto v0.59.0
-	golang.org/x/net v0.63.0
+	golang.org/x/crypto v0.60.0
+	golang.org/x/net v0.64.0
 	golang.org/x/oauth2 v0.38.0
 )
 
