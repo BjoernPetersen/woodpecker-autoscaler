@@ -832,6 +832,12 @@
 - Add ci test workflow [[#6](https://github.com/woodpecker-ci/autoscaler/pull/6)]
 - Add container image [[#1](https://github.com/woodpecker-ci/autoscaler/pull/1)]
 
+## v103.2.2 (2026-12-14)
+
+### Fix
+
+- set correct billing model for scaleway
+
 ## v103.2.1 (2026-12-14)
 
 ### BREAKING CHANGE
