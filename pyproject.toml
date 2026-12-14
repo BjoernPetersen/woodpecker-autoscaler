@@ -1,6 +1,6 @@
 [project]
 name = "woodpecker-autoscaler"
-version = "103.2.2"
+version = "103.3.0"
 classifiers = [
     "Private :: Do Not Upload",
 ]
