@@ -23,9 +23,8 @@ type deployCandidate struct {
 	rawType    string
 	zone       scw.Zone
 	serverType *instance.ServerType
-	// imageID is the zone- and arch-specific ID resolved from the configured
-	// image name list. The first name that resolves for the server type's
-	// architecture wins.
+	// imageID is the zone- and type-specific ID resolved from the configured
+	// image label list. The first label compatible with the server type wins.
 	imageID   string
 	imageName string
 }

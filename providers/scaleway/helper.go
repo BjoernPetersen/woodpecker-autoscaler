@@ -9,6 +9,7 @@ import (
 
 	"github.com/rs/zerolog/log"
 	"github.com/scaleway/scaleway-sdk-go/api/instance/v1"
+	"github.com/scaleway/scaleway-sdk-go/api/marketplace/v2"
 	"github.com/scaleway/scaleway-sdk-go/scw"
 
 	"go.woodpecker-ci.org/autoscaler/engine"
@@ -16,9 +17,9 @@ import (
 
 // resolveCandidates resolves each "type:zone" entry from --scaleway-server-types.
 // For each entry it fetches the ServerType (to get arch, ncpus, ram) and then
-// finds the first image from --scaleway-images that resolves for that arch in
-// that zone via ListImages. Entries that don't resolve are skipped with a
-// warning. Hard error if no candidates survive.
+// finds the first image label from --scaleway-images that has a local image in
+// that zone compatible with that server type. Entries that don't resolve are
+// skipped with a warning. Hard error if no candidates survive.
 func (p *provider) resolveCandidates(ctx context.Context, rawEntries []string) error {
 	api := instance.NewAPI(p.client)
 
@@ -54,7 +55,7 @@ func (p *provider) resolveCandidates(ctx context.Context, rawEntries []string) e
 		}
 
 		archStr := string(st.Arch)
-		imageID, imageName, err := p.resolveImage(ctx, api, zone, archStr)
+		imageID, imageName, err := p.resolveImage(ctx, zone, rawType)
 		if err != nil {
 			log.Warn().Str("type", rawType).Str("zone", rawZone).Str("arch", archStr).
 				Msgf("scaleway: no image resolved (%s), skipping entry", err)
@@ -87,34 +88,36 @@ func (p *provider) resolveCandidates(ctx context.Context, rawEntries []string) e
 	return nil
 }
 
-// resolveImage tries each name in p.images in order and returns the first one
-// that resolves via ListImages for the given arch in the given zone.
-func (p *provider) resolveImage(ctx context.Context, api *instance.API, zone scw.Zone, arch string) (imageID, imageName string, err error) {
-	for _, name := range p.images {
-		resp, err := api.ListImages(&instance.ListImagesRequest{
-			Zone:   zone,
-			Name:   new(name),
-			Arch:   new(arch),
-			Public: new(true),
+// resolveImage tries each marketplace label in p.images in order and returns
+// the first one that has a local image in the given zone compatible with the
+// given commercial type (which implies the right architecture).
+func (p *provider) resolveImage(ctx context.Context, zone scw.Zone, commercialType string) (imageID, imageLabel string, err error) {
+	api := marketplace.NewAPI(p.client)
+	for _, label := range p.images {
+		img, err := api.GetLocalImageByLabel(&marketplace.GetLocalImageByLabelRequest{
+			ImageLabel:     label,
+			Zone:           zone,
+			CommercialType: commercialType,
+			Type:           p.localImageType(),
 		}, scw.WithContext(ctx))
 		if err != nil {
-			return "", "", fmt.Errorf("ListImages name=%s arch=%s zone=%s: %w", name, arch, zone, err)
+			log.Debug().Str("label", label).Str("zone", string(zone)).Str("type", commercialType).
+				Msgf("scaleway: image label did not resolve: %s", err)
+			continue
 		}
-
-		for _, img := range resp.Images {
-			if img.State != instance.ImageStateAvailable {
-				continue
-			}
-
-			if strings.Contains(img.Name, "GPU OS") || strings.Contains(img.Name, "gpu-os") {
-				log.Debug().Msgf("scaleway: ignoring GPU image %s (%s)", img.Name, img.ID)
-				continue
-			}
-
-			return img.ID, img.Name, nil
-		}
+		return img.ID, label, nil
 	}
-	return "", "", fmt.Errorf("%w: tried %v for arch=%s zone=%s", ErrImageNotFound, p.images, arch, zone)
+	return "", "", fmt.Errorf("%w: tried %v for type=%s zone=%s", ErrImageNotFound, p.images, commercialType, zone)
+}
+
+// localImageType returns the marketplace local image type matching the
+// configured boot volume type: SBS volumes need instance_sbs images, local
+// volumes need instance_local images.
+func (p *provider) localImageType() marketplace.LocalImageType {
+	if p.storageType == instance.VolumeVolumeTypeSbsVolume {
+		return marketplace.LocalImageTypeInstanceSbs
+	}
+	return marketplace.LocalImageTypeInstanceLocal
 }
 
 // getInstance looks up a single instance of this pool by name across all
