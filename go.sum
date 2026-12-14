@@ -71,6 +71,8 @@ github.com/kylelemons/godebug v1.1.0 h1:RPNrshWIDI6G2gRW9EHilWtl7Z6Sb1BR0xunSBf0
 github.com/kylelemons/godebug v1.1.0/go.mod h1:9/0rRGxNHcop5bhtWyNeEfOS8JIWk580+fNqagV/RAw=
 github.com/linode/linodego/v3 v3.0.1 h1:zN4541LRJmXMzGyCOZgBL2FxUpDrVHlpFmYpB+GY4Oo=
 github.com/linode/linodego/v3 v3.0.1/go.mod h1:H6VYu2X5q9Sl+F8wm8HEQwH3+GrXBjGNCZLGNplRMAc=
+github.com/linode/linodego/v3 v3.1.0 h1:i29nbqiFqMbyMWBzA8D6kzEe/4znOZGjc212NBIZjRk=
+github.com/linode/linodego/v3 v3.1.0/go.mod h1:KKGZjOg2CQ0pcAv8e9xlwzvtDuyVbzrRss/93xb+HHU=
 github.com/mattn/go-colorable v0.1.14 h1:9A9LHSqF/7dyVVX6g0U9cwm9pG3kP9gSzcuIPHPsaIE=
 github.com/mattn/go-colorable v0.1.14/go.mod h1:6LmQG8QLFO4G5z1gPvYEzlUgJ2wF+stgPZH1UqBm1s8=
 github.com/mattn/go-isatty v0.0.20 h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=

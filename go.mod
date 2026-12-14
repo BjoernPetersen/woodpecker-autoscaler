@@ -16,7 +16,7 @@ require (
 	github.com/gophercloud/gophercloud/v2 v2.16.0
 	github.com/hetznercloud/hcloud-go/v2 v2.54.0
 	github.com/joho/godotenv v1.5.1
-	github.com/linode/linodego/v3 v3.0.1
+	github.com/linode/linodego/v3 v3.1.0
 	github.com/oracle/oci-go-sdk/v65 v65.133.0
 	github.com/rs/zerolog v1.35.1
 	github.com/scaleway/scaleway-sdk-go v1.42.0
