@@ -85,14 +85,14 @@ var ProviderFlags = []cli.Flag{
 		Name:     "scaleway-storage-size",
 		Usage:    "How much storage to provision for your agents in GB",
 		Sources:  cli.EnvVars("WOODPECKER_SCALEWAY_STORAGE_SIZE"),
-		Value:    25,
+		Value:    10,
 		Category: category,
 	},
 	&cli.StringFlag{
 		Name:     "scaleway-storage-type",
 		Usage:    "The storage type to provision",
 		Sources:  cli.EnvVars("WOODPECKER_SCALEWAY_STORAGE_TYPE"),
-		Value:    "l_ssd",
+		Value:    "sbs_volume",
 		Category: category,
 	},
 }
