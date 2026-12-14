@@ -41,10 +41,10 @@ var ProviderFlags = []cli.Flag{
 	},
 	&cli.StringSliceFlag{
 		Name: "scaleway-images",
-		Usage: "Ordered list of image names (e.g. \"ubuntu_noble\", \"ubuntu_jammy\"). " +
-			"The first image that resolves for the server type's architecture wins.",
+		Usage: "Ordered list of Scaleway marketplace image labels (e.g. \"ubuntu_noble\", \"debian_trixie\"). " +
+			"The first label with an image compatible with the server type in its zone wins.",
 		Sources:  cli.EnvVars("WOODPECKER_SCALEWAY_IMAGES"),
-		Value:    []string{"ubuntu-noble"},
+		Value:    []string{"ubuntu_noble"},
 		Category: category,
 	},
 	&cli.StringFlag{
