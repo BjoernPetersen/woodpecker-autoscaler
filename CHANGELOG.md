@@ -832,6 +832,25 @@
 - Add ci test workflow [[#6](https://github.com/woodpecker-ci/autoscaler/pull/6)]
 - Add container image [[#1](https://github.com/woodpecker-ci/autoscaler/pull/1)]
 
+## v103.3.0 (2026-12-14)
+
+### BREAKING CHANGE
+
+- either WOODPECKER_SCALEWAY_ENABLE_IPV4 or WOODPECKER_SCALEWAY_ENABLE_IPV6 (or both) need to be configured.
+
+### Feat
+
+- **scaleway**: use routed IPs and make IPv4 optional
+
+### Fix
+
+- change default storage type to sbs_volume
+- resolve scaleway images by marketplace label
+- set correct billing model for scaleway
+- ignore GPU OS images
+- change scaleway image identifier
+- retrieve more server types from scaleway api
+
 ## v103.2.2 (2026-12-14)
 
 ### Fix
