@@ -9,7 +9,7 @@ readme = "README.md"
 requires-python = "==3.15.*"
 
 dependencies = [
-    "commitizen ==4.20.6",
+    "commitizen ==4.21.2",
 ]
 
 [tool.commitizen]
