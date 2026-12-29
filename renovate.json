@@ -1,4 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["local>BlindfoldedSurgery/renovate-config"]
+  "extends": ["local>BlindfoldedSurgery/renovate-config"],
+  "packageRules": [
+    {
+      "matchCategories": ["golang"],
+      "enabled": false
+    }
+  ]
 }
